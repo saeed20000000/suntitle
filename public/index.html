@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurdish YouTube Subtitle Translator (Vanilla JS)</title>
+  <link rel="stylesheet" href="/public/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span>🎬 KurdishSub Studio</span>
+        <span class="brand-badge">وەرگێڕی ژێرنووسی یووتیووب</span>
+      </div>
+      <div>
+        <button id="download-srt-btn" class="btn-secondary" disabled>⬇ Download .SRT</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="input-group">
+        <input 
+          type="text" 
+          id="youtube-url" 
+          placeholder="Paste YouTube Video URL (e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ)..." 
+          value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        />
+        <button id="translate-btn">Translate to Sorani (کوردی)</button>
+      </div>
+
+      <div id="progress-container" class="progress-container">
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-status">
+          <span id="progress-text">Ready</span>
+          <span id="progress-percent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-grid">
+      <div>
+        <div id="video-player-container" class="video-player-container">
+          <div style="display: flex; height: 100%; align-items: center; justify-content: center; color: #64748b;">
+            Video player will appear here once translated
+          </div>
+        </div>
+        <div id="active-kurdish-subtitle" class="active-kurdish-banner">
+          سەردێڕ و ژێرنووسی کوردی لێرە دەردەکەوێت
+        </div>
+      </div>
+
+      <div class="subtitles-panel">
+        <div class="panel-header">
+          <span style="font-weight: 600;">Translated Subtitles (Sorani)</span>
+        </div>
+        <div id="subtitles-scroll" class="subtitles-scroll-box">
+          <div style="text-align: center; color: #64748b; margin-top: 2rem;">
+            Subtitles will stream here synchronized with video playback
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/public/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Kurdish YouTube Subtitle Translator",
+  "description": "Extract YouTube video transcripts, transcribe audio fallback, and translate into natural Sorani Kurdish with synchronized real-time subtitle playback, SQLite caching, and SRT export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
